@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Stene Ventures - Quality Building Materials | Nyahururu</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Light Theme (Default) */
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #2d3436;
+            --text-secondary: #666666;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --topbar-bg: #1a3a5f;
+            --topbar-text: #ffffff;
+            --footer-bg: #1a3a5f;
+            --footer-text: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --cat-card-bg: #ffffff;
+            --input-bg: #ffffff;
+        }
+
+        /* Dark Theme */
+        body.dark {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --header-bg: rgba(15, 52, 96, 0.95);
+            --topbar-bg: #0a1628;
+            --topbar-text: #ffffff;
+            --footer-bg: #0a1628;
+            --footer-text: #ffffff;
+            --border-color: #2c3e66;
+            --shadow: 0 2px 10px rgba(0,0,0,0.3);
+            --cat-card-bg: #0f3460;
+            --input-bg: #0f3460;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Background Fade with Logo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('stene logo.jpg');
+            background-size: 300px;
+            background-repeat: repeat;
+            background-position: center;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Theme Toggle Button - Top Right Corner */
+        .theme-toggle {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            border: none;
+            font-size: 22px;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Header & Navigation */
+        .top-bar {
+            background: var(--topbar-bg);
+            color: var(--topbar-text);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 14px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .top-bar a {
+            color: var(--topbar-text);
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .top-bar a:hover {
+            color: #f39c12;
+        }
+
+        .main-header {
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e67e22;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: #e67e22;
+            letter-spacing: 1px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 20px;
+        }
+
+        .search-box {
+            display: flex;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #e67e22;
+            border: none;
+            padding: 12px 20px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #d35400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--text-primary);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e67e22;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 58, 95, 0.9) 0%, rgba(44, 82, 130, 0.9) 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 50px 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .cat-card {
+            background: var(--cat-card-bg);
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: var(--shadow);
+            color: var(--text-primary);
+        }
+
+        .cat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .cat-card i {
+            font-size: 40px;
+            color: #e67e22;
+            margin-bottom: 12px;
+        }
+
+        .cat-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .cat-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 50px 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-img {
+            height: 180px;
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        body.dark .product-img {
+            background: linear-gradient(135deg, #1e3a5f, #0f3460);
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #e67e22;
+            margin: 8px 0;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .add-to-cart {
+            background: #1a3a5f;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #e67e22;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 50px 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            padding: 50px 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .payment-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .payment-card i {
+            font-size: 42px;
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+
+        .payment-card h3 {
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .mpesa-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #e67e22;
+            margin: 12px 0;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            height: 100%;
+            background: var(--bg-secondary);
+            box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+            z-index: 1001;
+            transition: right 0.3s;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            background: #1a3a5f;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            padding: 20px;
+            color: var(--text-primary);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-total {
+            padding: 20px;
+            font-size: 22px;
+            font-weight: 700;
+            text-align: right;
+            border-top: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .checkout-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 90%;
+            margin: 20px auto;
+            display: block;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 15px;
+            z-index: 1002;
+            width: 90%;
+            max-width: 500px;
+            display: none;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #e67e22;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 40px 5%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .main-header {
+                flex-direction: column;
+            }
+            .search-container {
+                max-width: 100%;
+                margin: 10px 0;
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            .theme-toggle {
+                top: auto;
+                bottom: 80px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Theme Toggle Button -->
+<button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">
+    <i class="fas fa-moon"></i>
+</button>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div>
+        <i class="fas fa-map-marker-alt"></i> Gilgil-Nyahururu Rd, Nyahururu, Kenya
+        <i class="fas fa-phone" style="margin-left: 20px;"></i> 0727 691124
+    </div>
+    <div>
+        <i class="fas fa-envelope"></i> steneventures@gmail.com
+        <span style="margin-left: 20px;"><i class="far fa-clock"></i> Mon-Sat: 8AM - 6PM</span>
+    </div>
+</div>
+
+<!-- Main Header -->
+<div class="main-header">
+    <div class="logo">
+        <img src="stene logo.jpg" alt="Stene Ventures Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/60?text=SH'">
+        <div class="logo-text">
+            <h1>STENE VENTURES</h1>
+            <p>QUALITY.SAFETY.RELIABILITY</p>
+        </div>
+    </div>
+    
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search 100+ products... Cement, Tools, Electrical..." onkeyup="searchProducts()">
+            <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+    
+    <div class="nav-links">
+        <a href="#" onclick="showCategory('all')">Home</a>
+        <a href="#" onclick="showCategory('indoor')">Indoor</a>
+        <a href="#" onclick="showCategory('outdoor')">Outdoor</a>
+        <a href="#" onclick="showCategory('tools')">Tools</a>
+        <a href="#" onclick="showCategory('electrical')">Electrical</a>
+        <a href="#" onclick="showCategory('adhesives')">Adhesives</a>
+        <a href="#" onclick="scrollToMap()">Location</a>
+    </div>
+    <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Stene Ventures Hardware</h1>
+    <p>Kenya's Trusted Hardware Store | 1000+ Quality Products | Fast Delivery in Nyahururu</p>
+</div>
+
+<!-- Categories -->
+<div class="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="cat-grid">
+        <div class="cat-card" onclick="showCategory('indoor')">
+            <i class="fas fa-couch"></i>
+            <h3>Indoor Materials</h3>
+            <p>25+ Products</p>
+        </div>
+        <div class="cat-card" onclick="showCategory('outdoor')">
+            <i class="fas fa-truck"></i>
+            <h3>Outdoor Materials</h3>
+            <p>30+ Products</p>
+        </div>
+        <div class="cat-card" onclick="showCategory('tools')">
+            <i class="fas fa-tools"></i>
+            <h3>Hand & Power Tools</h3>
+            <p>35+ Products</p>
+        </div>
+        <div class="cat-card" onclick="showCategory('electrical')">
+            <i class="fas fa-bolt"></i>
+            <h3>Electrical Supplies</h3>
+            <p>28+ Products</p>
+        </div>
+        <div class="cat-card" onclick="showCategory('adhesives')">
+            <i class="fas fa-fill-drip"></i>
+            <h3>Fillers & Adhesives</h3>
+            <p>22+ Products</p>
+        </div>
+    </div>
+</div>
+
+<!-- Products Section -->
+<div class="products-section" id="productsSection">
+    <h2 class="section-title" id="categoryTitle">All Products (100+)</h2>
+    <div class="product-grid" id="productGrid"></div>
+</div>
+
+<!-- Map Section -->
+<div class="map-section" id="mapSection">
+    <h2 class="section-title">Find Our Location</h2>
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.543735257778!2d36.3667!3d0.0333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1828a0b2c5e8f5d5%3A0x8a9b7c3d2e1f4a6b!2sNyahururu!5e0!3m2!1sen!2ske!4v1690000000000!5m2!1sen!2ske" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+    <p style="text-align: center; margin-top: 20px;">
+        <i class="fas fa-location-dot"></i> Gilgil-Nyahururu Rd, Nyahururu, Kenya | Call: 0727 691124
+    </p>
+</div>
+
+<!-- Payment Section -->
+<div class="payment-section">
+    <h2 class="section-title">Payment Methods</h2>
+    <div class="payment-grid">
+        <div class="payment-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>M-PESA STK Push</h3>
+            <p>Instant payment via M-PESA</p>
+            <div class="mpesa-number">
+                <i class="fas fa-till"></i> Till: 0743508357
+            </div>
+            <p>You'll receive a payment prompt on your phone</p>
+            <small style="color: #27ae60;">✓ Secure & Instant</small>
+        </div>
+        <div class="payment-card">
+            <i class="fas fa-credit-card"></i>
+            <h3>Bank Cards</h3>
+            <p>Visa | Mastercard | American Express</p>
+            <i class="fab fa-cc-visa" style="font-size: 32px; margin: 8px;"></i>
+            <i class="fab fa-cc-mastercard" style="font-size: 32px; margin: 8px;"></i>
+        </div>
+        <div class="payment-card">
+            <i class="fas fa-truck"></i>
+            <h3>Cash on Delivery</h3>
+            <p>Pay when we deliver</p>
+            <p><strong>Live Google Maps Tracking</strong></p>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>&copy; 2024 Stene Ventures. All rights reserved.</p>
+    <p>Quality Building Materials in Nyahururu, Kenya</p>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: KES 0</div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal">
+    <h2>Complete Your Order</h2>
+    <p>Order Number: <strong id="orderNumber">Loading...</strong></p>
+    <p>Total Amount: <strong id="modalTotal">KES 0</strong></p>
+    <div style="margin: 15px 0;">
+        <label>Phone Number (M-PESA):</label>
+        <input type="tel" id="phoneNumber" placeholder="0712345678" style="width:100%; padding:10px; margin-top:5px; border-radius:8px; border:1px solid #ddd;">
+    </div>
+    <p style="margin: 15px 0;">Choose payment method:</p>
+    <button onclick="payWithMpesa()" style="background:#1a3a5f; color:white; padding:12px 25px; margin:8px; border:none; border-radius:8px; cursor:pointer;">
+        <i class="fas fa-mobile-alt"></i> M-PESA STK Push
+    </button>
+    <button onclick="payWithCard()" style="background:#e67e22; color:white; padding:12px 25px; margin:8px; border:none; border-radius:8px; cursor:pointer;">
+        <i class="fas fa-credit-card"></i> Bank Card
+    </button>
+    <button onclick="payOnDelivery()" style="background:#27ae60; color:white; padding:12px 25px; margin:8px; border:none; border-radius:8px; cursor:pointer;">
+        <i class="fas fa-truck"></i> Cash on Delivery
+    </button>
+    <button onclick="closeModal()" style="background:#ccc; padding:12px 25px; margin:8px; border:none; border-radius:8px; cursor:pointer;">Cancel</button>
+</div>
+
+<script>
+    let allProducts = [];
+    let products = {
+        indoor: [],
+        outdoor: [],
+        tools: [],
+        electrical: [],
+        adhesives: []
+    };
+    let cart = [];
+    let currentCategory = "all";
+    let currentSearchTerm = "";
+    
+    // Fetch Products directly from backend API
+    async function fetchProducts() {
+        try {
+            const response = await fetch('/api/products');
+            const data = await response.json();
+            allProducts = data;
+            
+            // Re-categorize data
+            products = { indoor: [], outdoor: [], tools: [], electrical: [], adhesives: [] };
+            data.forEach(p => {
+                if(products[p.category]) {
+                    products[p.category].push(p);
+                }
+            });
+            loadProducts(currentCategory);
+        } catch(error) {
+            console.error("Failed to load products:", error);
+            document.getElementById("productGrid").innerHTML = "<p style='padding:20px'>Failed to load products from server. Please make sure the server is running.</p>";
+        }
+    }
+    
+    // Generate Order Number
+    function generateOrderNumber() {
+        const prefix = "STV";
+        const date = new Date();
+        const year = date.getFullYear().toString().slice(-2);
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, '0');
+        const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+        return `${prefix}${year}${month}${day}${random}`;
+    }
+    
+    // Save order to backend API
+    async function saveOrderToAPI(orderData) {
+        try {
+            const response = await fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData)
+            });
+            const result = await response.json();
+            return result.success;
+        } catch(e) {
+            console.error('Failed to connect to API', e);
+            // Fallback to local storage if API is down
+            let orders = JSON.parse(localStorage.getItem('stene_orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('stene_orders', JSON.stringify(orders));
+            return true;
+        }
+    }
+    
+    // Search Products
+    function searchProducts() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        currentSearchTerm = searchTerm;
+        
+        if (!searchTerm) {
+            loadProducts(currentCategory);
+            return;
+        }
+        
+        const filtered = allProducts.filter(product => 
+            product.name.toLowerCase().includes(searchTerm) || 
+            product.desc.toLowerCase().includes(searchTerm)
+        );
+        
+        displayProducts(filtered);
+        document.getElementById('categoryTitle').innerHTML = `Search Results: ${filtered.length} products found <i class="fas fa-search"></i>`;
+    }
+    
+    // Theme Toggle
+    function toggleTheme() {
+        document.body.classList.toggle('dark');
+        const themeIcon = document.querySelector('#themeToggle i');
+        if (document.body.classList.contains('dark')) {
+            themeIcon.className = 'fas fa-sun';
+        } else {
+            themeIcon.className = 'fas fa-moon';
+        }
+        localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    }
+    
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark');
+        document.querySelector('#themeToggle i').className = 'fas fa-sun';
+    }
+    
+    function loadProducts(category = "all") {
+        if (category === "all") {
+            document.getElementById('categoryTitle').innerHTML = `All Products (${allProducts.length}+)`;
+            displayProducts(allProducts);
+        } else {
+            const catProducts = products[category] || [];
+            const categoryNames = {
+                indoor: 'Indoor Materials',
+                outdoor: 'Outdoor Materials',
+                tools: 'Hand & Power Tools',
+                electrical: 'Electrical Supplies',
+                adhesives: 'Fillers & Adhesives'
+            };
+            document.getElementById('categoryTitle').innerHTML = `${categoryNames[category]} (${catProducts.length} products)`;
+            displayProducts(catProducts);
+        }
+    }
+    
+    function displayProducts(productArray) {
+        const productGrid = document.getElementById("productGrid");
+        if (productArray.length === 0) {
+            productGrid.innerHTML = "<p style='text-align:center; padding:40px;'>No products found.</p>";
+            return;
+        }
+        
+        productGrid.innerHTML = productArray.map(product => `
+            <div class="product-card">
+                <div class="product-img">
+                    <span style="font-size: 55px;">${product.img}</span>
+                </div>
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <div class="product-price">KES ${product.price.toLocaleString()}</div>
+                    <p class="product-desc">${product.desc}</p>
+                    <button class="add-to-cart" onclick="addToCart(${product.id})">
+                        <i class="fas fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        `).join("");
+    }
+    
+    function findProductById(id) {
+        return allProducts.find(p => p.id === id);
+    }
+    
+    function addToCart(productId) {
+        const product = findProductById(productId);
+        
+        if (product) {
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            updateCartDisplay();
+            showNotification("Added to cart: " + product.name);
+        }
+    }
+    
+    function updateCartDisplay() {
+        const cartItemsDiv = document.getElementById("cartItems");
+        const cartCountSpan = document.getElementById("cartCount");
+        const cartTotalDiv = document.getElementById("cartTotal");
+        
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountSpan.innerText = totalItems;
+        
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = "<p style='text-align:center;'>Your cart is empty</p>";
+            cartTotalDiv.innerHTML = "Total: KES 0";
+            return;
+        }
+        
+        cartItemsDiv.innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <div>
+                    <strong>${item.name}</strong><br>
+                    KES ${item.price.toLocaleString()} × ${item.quantity}
+                </div>
+                <div>
+                    <button onclick="changeQuantity(${item.id}, -1)" style="background:#e74c3c; color:white; border:none; width:28px; border-radius:5px; cursor:pointer;">-</button>
+                    <span style="margin:0 10px;">${item.quantity}</span>
+                    <button onclick="changeQuantity(${item.id}, 1)" style="background:#27ae60; color:white; border:none; width:28px; border-radius:5px; cursor:pointer;">+</button>
+                    <button onclick="removeFromCart(${item.id})" style="background:#95a5a6; margin-left:8px; border:none; width:28px; border-radius:5px; cursor:pointer;">×</button>
+                </div>
+            </div>
+        `).join("");
+        
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        cartTotalDiv.innerHTML = `Total: KES ${total.toLocaleString()}`;
+    }
+    
+    function changeQuantity(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (item) {
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartDisplay();
+        }
+    }
+    
+    function removeFromCart(id) {
+        cart = cart.filter(i => i.id !== id);
+        updateCartDisplay();
+    }
+    
+    function toggleCart() {
+        document.getElementById("cartSidebar").classList.toggle("open");
+        document.getElementById("overlay").classList.toggle("active");
+    }
+    
+    function checkout() {
+        if (cart.length === 0) {
+            alert("Your cart is empty. Please add items before checking out.");
+            return;
+        }
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const orderNumber = generateOrderNumber();
+        document.getElementById("orderNumber").innerText = orderNumber;
+        document.getElementById("modalTotal").innerHTML = `KES ${total.toLocaleString()}`;
+        document.getElementById("checkoutModal").classList.add("active");
+        document.getElementById("overlay").classList.add("active");
+    }
+    
+    function closeModal() {
+        document.getElementById("checkoutModal").classList.remove("active");
+        document.getElementById("overlay").classList.remove("active");
+    }
+    
+    async function payWithMpesa() {
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const orderNumber = document.getElementById("orderNumber").innerText;
+        const phoneNumber = document.getElementById("phoneNumber").value;
+        
+        if (!phoneNumber) {
+            alert("Please enter your M-PESA phone number");
+            return;
+        }
+        
+        let formattedPhone = phoneNumber;
+        if (phoneNumber.startsWith('0')) {
+            formattedPhone = '254' + phoneNumber.substring(1);
+        } else if (phoneNumber.startsWith('254')) {
+            formattedPhone = phoneNumber;
+        }
+        
+        const orderData = {
+            order_number: orderNumber,
+            customer_phone: formattedPhone,
+            items: cart.map(item => ({ name: item.name, quantity: item.quantity, price: item.price })),
+            total_amount: total,
+            payment_method: "M-PESA STK Push",
+            status: "pending",
+            created_at: new Date().toISOString()
+        };
+        
+        await saveOrderToAPI(orderData);
+        
+        try {
+            const response = await fetch('/api/mpesa/stkpush', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    phoneNumber: formattedPhone,
+                    amount: total,
+                    accountReference: orderNumber
+                })
+            });
+            const result = await response.json();
+            if (result.success) {
+                alert(`STK Push sent to ${phoneNumber}. Please check your phone and enter M-PESA PIN.`);
+                completeOrder(orderNumber, "M-PESA STK Push");
+            } else {
+                alert(`STK Push failed: ${result.message}`);
+                completeOrder(orderNumber, "M-PESA (Manual)");
+            }
+        } catch(error) {
+            console.error('STK Push error:', error);
+            alert(`M-PESA STK Push not available. Order Number: ${orderNumber}\nAmount: KES ${total.toLocaleString()}`);
+            completeOrder(orderNumber, "M-PESA (Manual)");
+        }
+    }
+    
+    function payWithCard() {
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const orderNumber = document.getElementById("orderNumber").innerText;
+        
+        alert(`Bank Card Payment\n\nOrder Number: ${orderNumber}\nTotal: KES ${total.toLocaleString()}\n\nPayment gateway will open in production.`);
+        completeOrder(orderNumber, "Bank Card");
+    }
+    
+    async function payOnDelivery() {
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const orderNumber = document.getElementById("orderNumber").innerText;
+        
+        const orderData = {
+            order_number: orderNumber,
+            customer_phone: "Walk-in Customer",
+            items: cart.map(item => ({ name: item.name, quantity: item.quantity, price: item.price })),
+            total_amount: total,
+            payment_method: "Cash on Delivery",
+            status: "confirmed",
+            created_at: new Date().toISOString()
+        };
+        
+        await saveOrderToAPI(orderData);
+        
+        alert(`Cash on Delivery Selected!\n\nOrder Number: ${orderNumber}\nTotal: KES ${total.toLocaleString()}\n\nWe will contact you for delivery tracking.`);
+        completeOrder(orderNumber, "Cash on Delivery");
+    }
+    
+    function completeOrder(orderNumber, method) {
+        const orderSummary = cart.map(item => `${item.name} × ${item.quantity} = KES ${(item.price * item.quantity).toLocaleString()}`).join("\n");
+        const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        
+        const message = `*NEW ORDER - STENE VENTURES*\n\nOrder Number: ${orderNumber}\nPayment: ${method}\n\nItems:\n${orderSummary}\n\nTotal: KES ${total.toLocaleString()}`;
+        const whatsappUrl = `https://wa.me/254727691124?text=${encodeURIComponent(message)}`;
+        
+        alert(`✅ Order placed successfully!\n\n📦 Order Number: ${orderNumber}\n💰 Total: KES ${total.toLocaleString()}`);
+        
+        window.open(whatsappUrl, "_blank");
+        
+        cart = [];
+        updateCartDisplay();
+        closeModal();
+        toggleCart();
+    }
+    
+    function scrollToMap() {
+        document.getElementById("mapSection").scrollIntoView({ behavior: "smooth" });
+    }
+    
+    function showCategory(category) {
+        currentCategory = category;
+        currentSearchTerm = "";
+        document.getElementById('searchInput').value = "";
+        loadProducts(category);
+        window.scrollTo({ top: document.getElementById("productsSection").offsetTop - 100, behavior: "smooth" });
+    }
+    
+    function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.innerText = message;
+        notification.style.position = "fixed";
+        notification.style.bottom = "20px";
+        notification.style.left = "20px";
+        notification.style.background = "#27ae60";
+        notification.style.color = "white";
+        notification.style.padding = "10px 20px";
+        notification.style.borderRadius = "8px";
+        notification.style.zIndex = "10000";
+        document.body.appendChild(notification);
+        setTimeout(() => notification.remove(), 3000);
+    }
+    
+    // Initialize
+    fetchProducts();
+</script>
+</body>
+</html>
